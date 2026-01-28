@@ -1,0 +1,423 @@
+<!--pages/form/form.wxml-->
+<view class="container form-page">
+  <view class="header-tip">
+    <view class="tip-icon">ℹ️</view>
+    <view class="tip-content">
+      <text class="tip-title">填写提示</text>
+      <text class="tip-desc">请根据近期实际情况选择，填写越详细越准确</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="form-content">
+    <!-- 体质辨识表单 -->
+    <block wx:if="{{mode === 'constitution'}}">
+      <view class="form-group card">
+        <view class="group-header">
+          <text class="group-title">体质基础特征</text>
+          <text class="group-subtitle">请选择您近期的身体常态</text>
+        </view>
+
+        <view class="form-item">
+          <view class="label">怕冷/怕热情况 <text class="required">*</text></view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="cold">
+            <label class="radio-label {{constitutionData.cold === 'cold' ? 'active' : ''}}">
+              <radio value="cold" checked="{{constitutionData.cold === 'cold'}}" hidden />
+              <text>特别怕冷</text>
+            </label>
+            <label class="radio-label {{constitutionData.cold === 'heat' ? 'active' : ''}}">
+              <radio value="heat" checked="{{constitutionData.cold === 'heat'}}" hidden />
+              <text>特别怕热</text>
+            </label>
+            <label class="radio-label {{constitutionData.cold === 'normal' ? 'active' : ''}}">
+              <radio value="normal" checked="{{constitutionData.cold === 'normal'}}" hidden />
+              <text>不明显</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">精力状态 <text class="required">*</text></view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="energy">
+            <label class="radio-label {{constitutionData.energy === 'low' ? 'active' : ''}}">
+              <radio value="low" checked="{{constitutionData.energy === 'low'}}" hidden />
+              <text>易疲劳</text>
+            </label>
+            <label class="radio-label {{constitutionData.energy === 'high' ? 'active' : ''}}">
+              <radio value="high" checked="{{constitutionData.energy === 'high'}}" hidden />
+              <text>精力充沛</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">出汗情况</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="sweat">
+            <label class="radio-label {{constitutionData.sweat === 'much' ? 'active' : ''}}">
+              <radio value="much" checked="{{constitutionData.sweat === 'much'}}" hidden />
+              <text>汗多</text>
+            </label>
+            <label class="radio-label {{constitutionData.sweat === 'little' ? 'active' : ''}}">
+              <radio value="little" checked="{{constitutionData.sweat === 'little'}}" hidden />
+              <text>汗少/无汗</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">情绪状态 <text class="required">*</text></view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="emotion">
+            <label class="radio-label {{constitutionData.emotion === 'stable' ? 'active' : ''}}">
+              <radio value="stable" checked="{{constitutionData.emotion === 'stable'}}" hidden />
+              <text>稳定</text>
+            </label>
+            <label class="radio-label {{constitutionData.emotion === 'depressed' ? 'active' : ''}}">
+              <radio value="depressed" checked="{{constitutionData.emotion === 'depressed'}}" hidden />
+              <text>忧郁</text>
+            </label>
+            <label class="radio-label {{constitutionData.emotion === 'anxious' ? 'active' : ''}}">
+              <radio value="anxious" checked="{{constitutionData.emotion === 'anxious'}}" hidden />
+              <text>焦虑</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">消化/排便情况</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="stool">
+            <label class="radio-label {{constitutionData.stool === 'normal' ? 'active' : ''}}">
+              <radio value="normal" checked="{{constitutionData.stool === 'normal'}}" hidden />
+              <text>正常</text>
+            </label>
+            <label class="radio-label {{constitutionData.stool === 'loose' ? 'active' : ''}}">
+              <radio value="loose" checked="{{constitutionData.stool === 'loose'}}" hidden />
+              <text>便溏</text>
+            </label>
+            <label class="radio-label {{constitutionData.stool === 'dry' ? 'active' : ''}}">
+              <radio value="dry" checked="{{constitutionData.stool === 'dry'}}" hidden />
+              <text>便干</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">痰湿表现</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="phlegm">
+            <label class="radio-label {{constitutionData.phlegm === 'none' ? 'active' : ''}}">
+              <radio value="none" checked="{{constitutionData.phlegm === 'none'}}" hidden />
+              <text>无</text>
+            </label>
+            <label class="radio-label {{constitutionData.phlegm === 'much' ? 'active' : ''}}">
+              <radio value="much" checked="{{constitutionData.phlegm === 'much'}}" hidden />
+              <text>痰多</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">口腔感觉</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="mouth">
+            <label class="radio-label {{constitutionData.mouth === 'normal' ? 'active' : ''}}">
+              <radio value="normal" checked="{{constitutionData.mouth === 'normal'}}" hidden />
+              <text>正常</text>
+            </label>
+            <label class="radio-label {{constitutionData.mouth === 'bitter' ? 'active' : ''}}">
+              <radio value="bitter" checked="{{constitutionData.mouth === 'bitter'}}" hidden />
+              <text>口苦</text>
+            </label>
+            <label class="radio-label {{constitutionData.mouth === 'greasy' ? 'active' : ''}}">
+              <radio value="greasy" checked="{{constitutionData.mouth === 'greasy'}}" hidden />
+              <text>口黏</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">皮肤状态</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="skin">
+            <label class="radio-label {{constitutionData.skin === 'normal' ? 'active' : ''}}">
+              <radio value="normal" checked="{{constitutionData.skin === 'normal'}}" hidden />
+              <text>正常</text>
+            </label>
+            <label class="radio-label {{constitutionData.skin === 'dark' ? 'active' : ''}}">
+              <radio value="dark" checked="{{constitutionData.skin === 'dark'}}" hidden />
+              <text>晦暗</text>
+            </label>
+            <label class="radio-label {{constitutionData.skin === 'stain' ? 'active' : ''}}">
+              <radio value="stain" checked="{{constitutionData.skin === 'stain'}}" hidden />
+              <text>易生斑</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <!-- 新增：舌象与脉象选择 -->
+        <view class="form-group-divider"></view>
+        <view class="form-item">
+          <view class="label">舌象特征</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="tongue">
+            <label class="radio-label {{constitutionData.tongue === '淡红薄白' ? 'active' : ''}}">
+              <radio value="淡红薄白" checked="{{constitutionData.tongue === '淡红薄白'}}" hidden />
+              <text>淡红薄白</text>
+            </label>
+            <label class="radio-label {{constitutionData.tongue === '舌红苔黄' ? 'active' : ''}}">
+              <radio value="舌红苔黄" checked="{{constitutionData.tongue === '舌红苔黄'}}" hidden />
+              <text>舌红苔黄</text>
+            </label>
+            <label class="radio-label {{constitutionData.tongue === '淡白齿痕' ? 'active' : ''}}">
+              <radio value="淡白齿痕" checked="{{constitutionData.tongue === '淡白齿痕'}}" hidden />
+              <text>淡白齿痕</text>
+            </label>
+          </radio-group>
+        </view>
+
+        <view class="form-item">
+          <view class="label">脉象感受</view>
+          <radio-group class="radio-group" bindchange="onInputChange" data-field="pulse">
+            <label class="radio-label {{constitutionData.pulse === '有力' ? 'active' : ''}}">
+              <radio value="有力" checked="{{constitutionData.pulse === '有力'}}" hidden />
+              <text>有力</text>
+            </label>
+            <label class="radio-label {{constitutionData.pulse === '无力' ? 'active' : ''}}">
+              <radio value="无力" checked="{{constitutionData.pulse === '无力'}}" hidden />
+              <text>无力</text>
+            </label>
+            <label class="radio-label {{constitutionData.pulse === '弦硬' ? 'active' : ''}}">
+              <radio value="弦硬" checked="{{constitutionData.pulse === '弦硬'}}" hidden />
+              <text>弦硬</text>
+            </label>
+          </radio-group>
+        </view>
+      </view>
+    </block>
+
+    <!-- 智能问诊表单 (原表单内容) -->
+    <block wx:else>
+      <!-- 基础症状组 -->
+      <view class="form-group card">
+        <view class="group-header">
+          <text class="group-title">基础症状</text>
+          <text class="group-subtitle">请选择当前主要症状表现</text>
+        </view>
+        <!-- ... 原有的 radio 选项 ... -->
+
+      <view class="form-item">
+        <view class="label">发热情况 <text class="required">*</text></view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="fever">
+          <label class="radio-label {{formData.fever === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.fever === 'none'}}" hidden />
+            <text>无</text>
+          </label>
+          <label class="radio-label {{formData.fever === 'low' ? 'active' : ''}}">
+            <radio value="low" checked="{{formData.fever === 'low'}}" hidden />
+            <text>低热</text>
+          </label>
+          <label class="radio-label {{formData.fever === 'high' ? 'active' : ''}}">
+            <radio value="high" checked="{{formData.fever === 'high'}}" hidden />
+            <text>高热</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">恶寒情况 <text class="required">*</text></view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="chills">
+          <label class="radio-label {{formData.chills === 'severe' ? 'active' : ''}}">
+            <radio value="severe" checked="{{formData.chills === 'severe'}}" hidden />
+            <text>明显</text>
+          </label>
+          <label class="radio-label {{formData.chills === 'mild' ? 'active' : ''}}">
+            <radio value="mild" checked="{{formData.chills === 'mild'}}" hidden />
+            <text>轻微</text>
+          </label>
+          <label class="radio-label {{formData.chills === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.chills === 'none'}}" hidden />
+            <text>无</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">咽痛情况 <text class="required">*</text></view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="soreThroat">
+          <label class="radio-label {{formData.soreThroat === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.soreThroat === 'none'}}" hidden />
+            <text>无</text>
+          </label>
+          <label class="radio-label {{formData.soreThroat === 'mild' ? 'active' : ''}}">
+            <radio value="mild" checked="{{formData.soreThroat === 'mild'}}" hidden />
+            <text>轻度</text>
+          </label>
+          <label class="radio-label {{formData.soreThroat === 'severe' ? 'active' : ''}}">
+            <radio value="severe" checked="{{formData.soreThroat === 'severe'}}" hidden />
+            <text>严重</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">流涕情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="nasal">
+          <label class="radio-label {{formData.nasal === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.nasal === 'none'}}" hidden />
+            <text>无</text>
+          </label>
+          <label class="radio-label {{formData.nasal === 'clear' ? 'active' : ''}}">
+            <radio value="clear" checked="{{formData.nasal === 'clear'}}" hidden />
+            <text>清涕</text>
+          </label>
+          <label class="radio-label {{formData.nasal === 'yellow' ? 'active' : ''}}">
+            <radio value="yellow" checked="{{formData.nasal === 'yellow'}}" hidden />
+            <text>黄稠涕</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">出汗情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="sweat">
+          <label class="radio-label {{formData.sweat === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.sweat === 'none'}}" hidden />
+            <text>无汗</text>
+          </label>
+          <label class="radio-label {{formData.sweat === 'mild' ? 'active' : ''}}">
+            <radio value="mild" checked="{{formData.sweat === 'mild'}}" hidden />
+            <text>微汗</text>
+          </label>
+          <label class="radio-label {{formData.sweat === 'severe' ? 'active' : ''}}">
+            <radio value="severe" checked="{{formData.sweat === 'severe'}}" hidden />
+            <text>大汗</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">口渴情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="thirst">
+          <label class="radio-label {{formData.thirst === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.thirst === 'none'}}" hidden />
+            <text>不渴</text>
+          </label>
+          <label class="radio-label {{formData.thirst === 'warm' ? 'active' : ''}}">
+            <radio value="warm" checked="{{formData.thirst === 'warm'}}" hidden />
+            <text>喜热饮</text>
+          </label>
+          <label class="radio-label {{formData.thirst === 'cold' ? 'active' : ''}}">
+            <radio value="cold" checked="{{formData.thirst === 'cold'}}" hidden />
+            <text>喜冷饮</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">咳嗽情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="cough">
+          <label class="radio-label {{formData.cough === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.cough === 'none'}}" hidden />
+            <text>无</text>
+          </label>
+          <label class="radio-label {{formData.cough === 'mild' ? 'active' : ''}}">
+            <radio value="mild" checked="{{formData.cough === 'mild'}}" hidden />
+            <text>轻微</text>
+          </label>
+          <label class="radio-label {{formData.cough === 'heavy' ? 'active' : ''}}">
+            <radio value="heavy" checked="{{formData.cough === 'heavy'}}" hidden />
+            <text>频繁剧烈</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">痰液情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="phlegm">
+          <label class="radio-label {{formData.phlegm === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.phlegm === 'none'}}" hidden />
+            <text>无痰</text>
+          </label>
+          <label class="radio-label {{formData.phlegm === 'white' ? 'active' : ''}}">
+            <radio value="white" checked="{{formData.phlegm === 'white'}}" hidden />
+            <text>白稀痰</text>
+          </label>
+          <label class="radio-label {{formData.phlegm === 'yellow' ? 'active' : ''}}">
+            <radio value="yellow" checked="{{formData.phlegm === 'yellow'}}" hidden />
+            <text>黄稠痰</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">胃脘腹部</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="stomach">
+          <label class="radio-label {{formData.stomach === 'none' ? 'active' : ''}}">
+            <radio value="none" checked="{{formData.stomach === 'none'}}" hidden />
+            <text>正常</text>
+          </label>
+          <label class="radio-label {{formData.stomach === 'bloating' ? 'active' : ''}}">
+            <radio value="bloating" checked="{{formData.stomach === 'bloating'}}" hidden />
+            <text>胀满疼痛</text>
+          </label>
+          <label class="radio-label {{formData.stomach === 'coldPain' ? 'active' : ''}}">
+            <radio value="coldPain" checked="{{formData.stomach === 'coldPain'}}" hidden />
+            <text>遇冷腹痛</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">睡眠情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="sleep">
+          <label class="radio-label {{formData.sleep === 'normal' ? 'active' : ''}}">
+            <radio value="normal" checked="{{formData.sleep === 'normal'}}" hidden />
+            <text>正常</text>
+          </label>
+          <label class="radio-label {{formData.sleep === 'dreamy' ? 'active' : ''}}">
+            <radio value="dreamy" checked="{{formData.sleep === 'dreamy'}}" hidden />
+            <text>多梦易醒</text>
+          </label>
+          <label class="radio-label {{formData.sleep === 'insomnia' ? 'active' : ''}}">
+            <radio value="insomnia" checked="{{formData.sleep === 'insomnia'}}" hidden />
+            <text>难以入睡</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <view class="form-item">
+        <view class="label">大便情况</view>
+        <radio-group class="radio-group" bindchange="onInputChange" data-field="stool">
+          <label class="radio-label {{formData.stool === 'normal' ? 'active' : ''}}">
+            <radio value="normal" checked="{{formData.stool === 'normal'}}" hidden />
+            <text>正常</text>
+          </label>
+          <label class="radio-label {{formData.stool === 'loose' ? 'active' : ''}}">
+            <radio value="loose" checked="{{formData.stool === 'loose'}}" hidden />
+            <text>稀溏</text>
+          </label>
+          <label class="radio-label {{formData.stool === 'dry' ? 'active' : ''}}">
+            <radio value="dry" checked="{{formData.stool === 'dry'}}" hidden />
+            <text>干结</text>
+          </label>
+        </radio-group>
+      </view>
+    </view>
+
+    <!-- 更多症状 -->
+    <view class="form-group card mt-4">
+      <view class="group-header">
+        <text class="group-title">伴随症状</text>
+        <text class="group-subtitle">如有以下症状请勾选</text>
+      </view>
+
+      <checkbox-group class="checkbox-group" bindchange="onCheckboxChange" data-field="otherSymptoms">
+        <label class="checkbox-label {{item.checked ? 'active' : ''}}" wx:for="{{otherSymptomOptions}}" wx:key="value">
+          <checkbox value="{{item.value}}" checked="{{item.checked}}" hidden />
+          <text>{{item.label}}</text>
+        </label>
+      </checkbox-group>
+    </view>
+    </block>
+
+    <view class="footer-btn">
+      <button class="btn-primary submit-btn" bindtap="submitForm">
+        {{mode === 'constitution' ? '开始体质分析' : '开始智能辨证'}}
+      </button>
+    </view>
+  </scroll-view>
+</view>

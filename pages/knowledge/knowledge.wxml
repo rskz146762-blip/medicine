@@ -1,0 +1,43 @@
+<view class="container knowledge-page">
+  <view class="header-banner">
+    <text class="banner-title">中医知识百科</text>
+    <text class="banner-subtitle">探索千年智慧，守护现代健康</text>
+  </view>
+
+  <view class="content-section">
+    <view class="loading-state" wx:if="{{loading}}">
+      <view class="loading-spinner"></view>
+      <text>正在加载中医常识...</text>
+    </view>
+
+    <block wx:elif="{{knowledgeData.length > 0}}">
+      <view class="category-block" wx:for="{{knowledgeData}}" wx:key="id">
+        <view class="category-title">
+          <view class="title-line"></view>
+          <text>{{item.icon}} {{item.title}}</text>
+        </view>
+        
+        <view class="item-list">
+          <view class="knowledge-item" wx:for="{{item.sections}}" wx:for-item="subItem" wx:key="title">
+            <view class="item-header">
+              <text class="item-title">{{subItem.title}}</text>
+            </view>
+            <view class="item-content">
+              <text>{{subItem.content}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="error-state" wx:else>
+      <icon type="warn" size="64" color="#ccc"></icon>
+      <text class="error-text">暂无知识数据或加载失败</text>
+      <button class="retry-btn" bindtap="fetchKnowledge">点击重试</button>
+    </view>
+  </view>
+
+  <view class="footer-info">
+    <text>以上内容仅供中医科普参考</text>
+  </view>
+</view>

@@ -1,0 +1,121 @@
+/* pages/form/form.wxss */
+.form-page {
+  padding: 32rpx;
+  background-color: #f8faf9;
+  min-height: 100vh;
+}
+
+.header-tip {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background: linear-gradient(135deg, rgba(107, 158, 120, 0.08) 0%, rgba(124, 185, 146, 0.08) 100%);
+  border: 1px solid rgba(107, 158, 120, 0.15);
+  border-radius: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  margin-right: 24rpx;
+}
+
+.tip-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2c4a3a;
+  margin-bottom: 4rpx;
+}
+
+.tip-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #5a7567;
+  line-height: 1.4;
+}
+
+.form-group {
+  margin-bottom: 32rpx;
+}
+
+.mt-4 {
+  margin-top: 32rpx;
+}
+
+.group-header {
+  margin-bottom: 32rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1px solid #e1ebe5;
+}
+
+.group-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #2c4a3a;
+  margin-bottom: 8rpx;
+}
+
+.group-subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #8b9e94;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #2c4a3a;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.required {
+  color: #ff4d4f;
+  margin-left: 4rpx;
+}
+
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.radio-label, .checkbox-label {
+  padding: 16rpx 40rpx;
+  background: #f0f4f2;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  color: #5a7567;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+}
+
+.radio-label.active, .checkbox-label.active {
+  background: rgba(107, 158, 120, 0.1);
+  color: #6b9e78;
+  border-color: #6b9e78;
+  font-weight: 500;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.footer-btn {
+  padding: 60rpx 0 100rpx;
+}
+
+.submit-btn {
+  width: 100%;
+}

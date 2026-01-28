@@ -1,0 +1,55 @@
+/**app.wxss**/
+page {
+  --primary-color: #6b9e78;
+  --primary-light: #7cb992;
+  --bg-color: #f8faf9;
+  --text-dark: #2c4a3a;
+  --text-grey: #5a7567;
+  --text-light: #8b9e94;
+  --white: #ffffff;
+  --border-color: rgba(225, 235, 229, 0.5);
+  --shadow: 0 4px 20px rgba(44, 74, 58, 0.08);
+
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica,
+    Segoe UI, Arial, Roboto, 'PingFang SC', 'miui', 'Hiragino Sans GB', 'Microsoft Yahei',
+    sans-serif;
+  font-size: 28rpx;
+  color: var(--text-dark);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+button::after {
+  border: none;
+}
+
+.card {
+  background: var(--white);
+  border-radius: 32rpx;
+  padding: 40rpx;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  border-radius: 48rpx;
+  font-weight: 600;
+  font-size: 32rpx;
+  box-shadow: 0 8px 16px rgba(107, 158, 120, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+}
+
+.btn-primary:active {
+  opacity: 0.9;
+  transform: scale(0.98);
+}

@@ -1,0 +1,122 @@
+<!--pages/result/result.wxml-->
+<view class="container result-page">
+  <view class="loading-view" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">智能辨证分析中...</text>
+  </view>
+
+  <scroll-view scroll-y class="result-content" wx:else>
+    <!-- 顶部结果头 (针对体质辨识) -->
+    <block wx:if="{{result.primary_constitution}}">
+      <view class="result-header constitution-theme">
+        <view class="result-badge">AI 体质分析报告</view>
+        <text class="syndrome-name">{{result.primary_constitution}}</text>
+        <text class="secondary-name" wx:if="{{result.secondary_constitution}}">兼有：{{result.secondary_constitution}}</text>
+        <text class="syndrome-desc">{{result.evidence_summary}}</text>
+      </view>
+
+      <view class="card result-card">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>核心调养方向</text>
+        </view>
+        <text class="treatment-text">{{result.adjustment_direction}}</text>
+      </view>
+
+      <view class="card result-card mt-4">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>生活影响因素</text>
+        </view>
+        <text class="treatment-text">{{result.lifestyle_factors}}</text>
+      </view>
+
+      <!-- 全维度体质分值 (仅针对 60 题测评) -->
+      <view class="card result-card mt-4" wx:if="{{result.all_scores}}">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>全维度体质分布</text>
+        </view>
+        <view class="score-list">
+          <view class="score-item" wx:for="{{result.all_scores}}" wx:for-index="key" wx:for-item="score" wx:key="key">
+            <view class="score-info">
+              <text class="score-name">{{score.name}}</text>
+              <text class="score-value">{{score.convertedScore}}分</text>
+            </view>
+            <view class="score-bar-bg">
+              <view class="score-bar-inner {{score.convertedScore >= 40 ? 'high' : (score.convertedScore >= 30 ? 'mid' : 'low')}}" style="width: {{score.convertedScore}}%"></view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 顶部结果头 (针对智能问诊 - 升级后的医生模式) -->
+    <block wx:else>
+      <view class="result-header doctor-theme" wx:if="{{result.isDoctorMode}}">
+        <view class="result-badge">AI 医生辨证报告</view>
+        <text class="syndrome-name">{{result.syndrome}}</text>
+        <view class="doctor-disclaimer">{{result.disclaimer}}</view>
+      </view>
+      
+      <view class="result-header" wx:else>
+        <view class="result-badge">AI 健康科普建议</view>
+        <text class="syndrome-name">{{result.syndrome}}</text>
+        <text class="syndrome-desc">{{result.syndromeDesc}}</text>
+      </view>
+
+      <!-- 深度辨证 Markdown 内容 -->
+      <view class="card result-card markdown-container" wx:if="{{result.isDoctorMode}}">
+        <text class="markdown-text" user-select>{{result.markdownReport}}</text>
+      </view>
+
+      <!-- 调理方案 (非医生模式或作为备份显示) -->
+      <view class="card result-card" wx:if="{{!result.isDoctorMode}}">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>健康调养原则</text>
+        </view>
+        <text class="treatment-text">{{result.treatment}}</text>
+      </view>
+
+      <!-- 进阶分析 -->
+      <view class="card result-card mt-4" wx:if="{{result.advancedAnalysis}}">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>多维体质分析</text>
+        </view>
+        <view class="advanced-item">
+          <text class="adv-label">次要倾向：</text>
+          <text class="adv-content">{{result.advancedAnalysis.secondary || '暂无明显偏移'}}</text>
+        </view>
+        <view class="advanced-item">
+          <text class="adv-label">形成原因：</text>
+          <text class="adv-content">{{result.advancedAnalysis.reason}}</text>
+        </view>
+        <view class="advanced-item">
+          <text class="adv-label">调养方向：</text>
+          <text class="adv-content">{{result.advancedAnalysis.direction}}</text>
+        </view>
+      </view>
+
+      <!-- 生活建议 -->
+      <view class="card result-card mt-4">
+        <view class="section-title">
+          <view class="title-line"></view>
+          <text>生活方式优化建议</text>
+        </view>
+        <view class="lifestyle-list">
+          <view class="lifestyle-item" wx:for="{{result.lifestyle}}" wx:key="index">
+            <view class="dot"></view>
+            <text>{{item}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <view class="footer-area">
+      <button class="btn-primary" bindtap="reassess">返回首页</button>
+      <text class="disclaimer">温馨提示：本分析由 AI 基于中医理论生成，仅供健康科普参考。不构成临床诊断或处方。如感严重不适，请务必前往医疗机构由专业中医师面诊指导。</text>
+    </view>
+  </scroll-view>
+</view>

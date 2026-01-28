@@ -1,0 +1,141 @@
+.quiz-page {
+  padding: 30rpx;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-container {
+  margin-bottom: 40rpx;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background-color: #e9ecef;
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #6c757d;
+  text-align: right;
+}
+
+.quiz-content {
+  flex: 1;
+}
+
+.question-card {
+  background-color: #fff;
+  padding: 40rpx;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.question-num {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #343a40;
+  margin-right: 20rpx;
+}
+
+.question-category {
+  font-size: 24rpx;
+  color: #adb5bd;
+}
+
+.question-text {
+  font-size: 36rpx;
+  line-height: 1.5;
+  color: #212529;
+  margin-bottom: 50rpx;
+  font-weight: 500;
+}
+
+.options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.option-item {
+  padding: 30rpx;
+  border: 2rpx solid #dee2e6;
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.option-item.active {
+  background-color: #f0f7ff;
+  border-color: #007bff;
+}
+
+.option-label {
+  font-size: 32rpx;
+  color: #495057;
+  margin-bottom: 4rpx;
+}
+
+.option-item.active .option-label {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.option-desc {
+  font-size: 24rpx;
+  color: #adb5bd;
+}
+
+.quiz-footer {
+  padding: 40rpx 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 30rpx;
+}
+
+.nav-btn {
+  flex: 1;
+  height: 90rpx;
+  line-height: 90rpx;
+  font-size: 32rpx;
+  border-radius: 45rpx;
+  border: none;
+}
+
+.prev-btn {
+  background-color: #fff;
+  color: #6c757d;
+  border: 2rpx solid #dee2e6;
+}
+
+.next-btn {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.nav-btn[disabled] {
+  background-color: #e9ecef !important;
+  color: #adb5bd !important;
+  border: none !important;
+}

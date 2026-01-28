@@ -1,0 +1,94 @@
+<!--pages/symptom/symptom.wxml-->
+<view class="container symptom-page">
+  <view class="header-section">
+    <text class="page-title">症状对照自查</text>
+    <text class="page-subtitle">从中医角度理解同一症状的不同表现差异</text>
+  </view>
+
+  <!-- 症状选择区域 -->
+  <view class="symptom-selector">
+    <text class="section-title">请选择您想要了解的症状：</text>
+    <view class="symptom-tags">
+      <view 
+        class="symptom-tag {{selectedSymptom === item ? 'active' : ''}}" 
+        wx:for="{{symptoms}}" 
+        wx:key="*this"
+        bindtap="selectSymptom"
+        data-symptom="{{item}}"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 对照卡片展示区域 -->
+  <view class="comparison-results" wx:if="{{selectedSymptom && comparisons.length > 0}}">
+    <view class="result-header">
+      <text class="result-title">针对“{{selectedSymptom}}”的对照分析</text>
+      <view class="disclaimer-tag">科普参考</view>
+    </view>
+
+    <view class="comparison-cards">
+      <view class="comparison-card" wx:for="{{comparisons}}" wx:key="title">
+        <view class="card-header">
+          <view class="type-badge">{{item.title}}</view>
+        </view>
+        <view class="card-body">
+          <view class="info-item">
+            <text class="info-label">症状特点</text>
+            <text class="info-content">{{item.feature}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">常伴表现</text>
+            <text class="info-content">{{item.accompanying_signs}}</text>
+          </view>
+          <view class="info-item tip-item">
+            <text class="info-label">观察提示</text>
+            <text class="info-content">{{item.self_observation_tip}}</text>
+          </view>
+          
+          <view class="divider"></view>
+          
+          <view class="advice-section">
+            <view class="advice-item">
+              <view class="advice-header">
+                <text class="advice-icon">🥗</text>
+                <text class="advice-label">饮食建议</text>
+              </view>
+              <text class="advice-content">{{item.diet_advice}}</text>
+            </view>
+            
+            <view class="advice-item">
+              <view class="advice-header">
+                <text class="advice-icon">🏠</text>
+                <text class="advice-label">起居建议</text>
+              </view>
+              <text class="advice-content">{{item.living_advice}}</text>
+            </view>
+            
+            <view class="advice-item treatment-item">
+              <view class="advice-header">
+                <text class="advice-icon">💊</text>
+                <text class="advice-label">参考治疗</text>
+              </view>
+              <text class="advice-content">{{item.treatment_suggestion}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="disclaimer-box">
+      <text class="disclaimer-text">{{disclaimer}}</text>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!selectedSymptom}}">
+    <view class="empty-icon">🔍</view>
+    <text>点击上方症状开始自查对照</text>
+  </view>
+
+  <view class="loading-state" wx:if="{{loading}}">
+    <text>AI 分析中...</text>
+  </view>
+</view>

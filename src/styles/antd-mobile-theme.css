@@ -1,0 +1,214 @@
+/* Ant Design Mobile 主题定制 - 高品质中医健康风格 */
+
+:root:root {
+  /* 主色调 - 柔和草本绿（低饱和度） */
+  --adm-color-primary: #6b9e78;
+  --adm-color-success: #7cb992;
+  --adm-color-warning: #e8a87c;
+  --adm-color-danger: #e88b7c;
+  
+  /* 背景色系 */
+  --adm-color-background: #f8faf9;
+  --adm-color-white: #ffffff;
+  --adm-color-fill-content: #f3f6f4;
+  
+  /* 文字色系 */
+  --adm-color-text: #2c4a3a;
+  --adm-color-text-secondary: #5a7567;
+  --adm-color-weak: #8b9e94;
+  --adm-color-light: #c8d5ce;
+  
+  /* 边框色 */
+  --adm-color-border: #e1ebe5;
+  
+  /* 字体大小 */
+  --adm-font-size-main: 15px;
+  --adm-font-size-1: 9px;
+  --adm-font-size-2: 10px;
+  --adm-font-size-3: 11px;
+  --adm-font-size-4: 12px;
+  --adm-font-size-5: 13px;
+  --adm-font-size-6: 14px;
+  --adm-font-size-7: 15px;
+  --adm-font-size-8: 16px;
+  --adm-font-size-9: 17px;
+  --adm-font-size-10: 20px;
+  
+  /* 圆角 */
+  --adm-radius-s: 6px;
+  --adm-radius-m: 12px;
+  --adm-radius-l: 16px;
+}
+
+/* Form 表单项样式优化 */
+.adm-form-item {
+  padding: 0;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.adm-form-item-label {
+  color: #2c4a3a;
+  font-weight: 500;
+  font-size: 15px;
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.adm-form-item-child-inner {
+  min-height: auto;
+}
+
+/* Radio 样式 - 标签式设计 */
+.adm-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-radio {
+  --icon-size: 0px;
+  --font-size: 14px;
+  --gap: 0px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.adm-radio-content {
+  padding: 10px 20px;
+  background: #ffffff;
+  border: 1.5px solid #e1ebe5;
+  border-radius: 24px;
+  color: #5a7567;
+  transition: all 0.3s ease;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.adm-radio-checked .adm-radio-content {
+  background: linear-gradient(135deg, #6b9e78 0%, #7cb992 100%);
+  border-color: #6b9e78;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(107, 158, 120, 0.25);
+}
+
+.adm-radio-icon {
+  display: none;
+}
+
+/* Checkbox 样式 - Tag 标签风格 */
+.adm-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.adm-checkbox {
+  --icon-size: 0px;
+  --font-size: 14px;
+  --gap: 0px;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.adm-checkbox-content {
+  padding: 10px 18px;
+  background: #f3f6f4;
+  border: 1.5px solid #e1ebe5;
+  border-radius: 20px;
+  color: #5a7567;
+  transition: all 0.3s ease;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.adm-checkbox-checked .adm-checkbox-content {
+  background: #ffffff;
+  border-color: #6b9e78;
+  color: #6b9e78;
+  box-shadow: 0 2px 6px rgba(107, 158, 120, 0.15);
+}
+
+.adm-checkbox-icon {
+  display: none;
+}
+
+/* Card 卡片样式 */
+.adm-card {
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(44, 74, 58, 0.06);
+  border: none;
+  overflow: hidden;
+}
+
+.adm-card-body {
+  padding: 20px;
+}
+
+/* Tag 标签样式 */
+.adm-tag {
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+/* NavBar 导航栏样式 */
+.adm-nav-bar {
+  background: linear-gradient(135deg, #6b9e78 0%, #7cb992 100%);
+  border-bottom: none;
+  box-shadow: 0 2px 8px rgba(107, 158, 120, 0.15);
+}
+
+.adm-nav-bar-back-arrow {
+  font-size: 22px;
+  color: #ffffff;
+}
+
+.adm-nav-bar-title {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 17px;
+}
+
+/* Button 按钮样式 */
+.adm-button {
+  border-radius: 16px;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.adm-button-primary {
+  background: linear-gradient(135deg, #6b9e78 0%, #7cb992 100%);
+  box-shadow: 0 4px 12px rgba(107, 158, 120, 0.3);
+}
+
+.adm-button-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 8px rgba(107, 158, 120, 0.25);
+}
+
+/* Form Footer */
+.adm-form-footer {
+  padding: 0;
+}
+
+/* 自定义滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f8faf9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c8d5ce;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b9e94;
+}

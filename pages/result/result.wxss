@@ -1,0 +1,268 @@
+/* pages/result/result.wxss */
+.result-page {
+  min-height: 100vh;
+  background-color: #f8faf9;
+}
+
+.loading-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(107, 158, 120, 0.1);
+  border-top-color: #6b9e78;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 32rpx;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: #6b9e78;
+}
+
+.result-content {
+  padding: 32rpx;
+}
+
+.result-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60rpx 0;
+  background: linear-gradient(135deg, #6b9e78 0%, #7cb992 100%);
+  border-radius: 32rpx;
+  color: white;
+  margin-bottom: 40rpx;
+  box-shadow: 0 16rpx 32rpx rgba(107, 158, 120, 0.15);
+}
+
+.result-badge {
+  font-size: 22rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4rpx 20rpx;
+  border-radius: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.syndrome-name {
+  font-size: 48rpx;
+  font-weight: 600;
+  margin-bottom: 12rpx;
+}
+
+.secondary-name {
+  font-size: 30rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+
+.syndrome-desc {
+  font-size: 28rpx;
+  opacity: 0.9;
+  text-align: center;
+  padding: 0 40rpx;
+}
+
+.constitution-theme {
+  background: linear-gradient(135deg, #e6a23c 0%, #f3d19e 100%);
+  box-shadow: 0 16rpx 32rpx rgba(230, 162, 60, 0.15);
+}
+
+.result-card {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.title-line {
+  width: 8rpx;
+  height: 32rpx;
+  background: #6b9e78;
+  border-radius: 4rpx;
+  margin-right: 16rpx;
+}
+
+.section-title text {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #2c4a3a;
+}
+
+.treatment-text {
+  font-size: 28rpx;
+  color: #5a7567;
+  line-height: 1.6;
+}
+
+.advanced-item {
+  margin-bottom: 20rpx;
+}
+
+.adv-label {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #2c4a3a;
+  display: block;
+  margin-bottom: 4rpx;
+}
+
+.adv-content {
+  font-size: 26rpx;
+  color: #5a7567;
+  line-height: 1.5;
+}
+
+.prescription-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.prescription-item {
+  background: #f0f4f2;
+  color: #6b9e78;
+  padding: 12rpx 32rpx;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+}
+
+.lifestyle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.lifestyle-item {
+  display: flex;
+  align-items: flex-start;
+}
+
+.lifestyle-item .dot {
+  width: 10rpx;
+  height: 10rpx;
+  background-color: #6b9e78;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  margin-top: 14rpx;
+}
+
+/* 评分列表样式 */
+.score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  padding: 10rpx 0;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.score-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.score-name {
+  font-size: 28rpx;
+  color: #495057;
+}
+
+.score-value {
+  font-size: 24rpx;
+  color: #adb5bd;
+}
+
+.score-bar-bg {
+  height: 8rpx;
+  background-color: #e9ecef;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.score-bar-inner {
+  height: 100%;
+  border-radius: 4rpx;
+  transition: width 0.6s ease;
+}
+
+.score-bar-inner.high {
+  background-color: #ff4d4f;
+}
+
+.score-bar-inner.mid {
+  background-color: #faad14;
+}
+
+.score-bar-inner.low {
+  background-color: #52c41a;
+}
+
+.lifestyle-item text {
+  font-size: 28rpx;
+  color: #5a7567;
+  line-height: 1.5;
+}
+
+.doctor-theme {
+  background: linear-gradient(135deg, #2c4e3b 0%, #4a7c59 100%);
+  box-shadow: 0 16rpx 32rpx rgba(44, 78, 59, 0.2);
+}
+
+.doctor-disclaimer {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-top: 20rpx;
+  padding: 0 40rpx;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.markdown-container {
+  padding: 40rpx;
+}
+
+.markdown-text {
+  font-size: 28rpx;
+  color: #2c4a3a;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.markdown-text h2 {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #6b9e78;
+  margin: 40rpx 0 20rpx;
+  display: block;
+}
+
+.markdown-text strong {
+  color: #e6a23c;
+  font-weight: 600;
+}
+
+.disclaimer {
+  display: block;
+  font-size: 24rpx;
+  color: #b2c0b8;
+  margin-top: 32rpx;
+}

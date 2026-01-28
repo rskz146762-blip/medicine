@@ -1,0 +1,111 @@
+<view class="container acupuncture-page {{showModal ? 'prevent-scroll' : ''}}">
+  <view class="header-section">
+    <text class="page-title">针灸穴位百科</text>
+    <text class="page-subtitle">探寻经络奥秘，守护身体健康</text>
+  </view>
+
+  <view class="search-bar">
+    <icon type="search" size="18"></icon>
+    <input placeholder="搜索疾病或穴位..." bindinput="onSearchInput" />
+  </view>
+
+  <scroll-view scroll-y class="content-scroll">
+    <view class="category-list">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id" 
+        class="category-card"
+        bindtap="showDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="category-header">
+          <view class="category-icon-box">
+            <text class="category-icon">{{item.icon}}</text>
+          </view>
+          <view class="category-info">
+            <text class="category-name">{{item.name}}</text>
+            <text class="category-desc">{{item.desc}}</text>
+          </view>
+          <text class="arrow">></text>
+        </view>
+        
+        <view class="acupoints-preview">
+          <view class="point-tag" wx:for="{{item.points}}" wx:for-item="point" wx:key="name">
+            {{point.name}}
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="disclaimer">
+      <text>温馨提示：本科普内容仅供学习参考。穴位按摩或艾灸请在专业人士指导下进行。若病情严重，请及时就医。</text>
+    </view>
+  </scroll-view>
+
+  <!-- 详情弹窗 -->
+  <view class="modal" wx:if="{{showModal}}">
+    <view class="modal-mask" bindtap="closeModal"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{currentCategory.name}} · 方案</text>
+        <view class="close-btn" bindtap="closeModal">×</view>
+      </view>
+      <scroll-view scroll-y="true" style="height: 800rpx;" class="modal-body" enhanced="true" show-scrollbar="false">
+        <view class="point-detail" wx:for="{{currentCategory.points}}" wx:key="name">
+          <view class="point-name-box">
+            <text class="point-name">{{item.name}}</text>
+            <text class="point-meridian">{{item.meridian}}</text>
+          </view>
+
+          <view class="detail-item">
+            <text class="detail-label">📍 精确定位</text>
+            <text class="detail-text">{{item.location}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">✨ 主要功效</text>
+            <text class="detail-text">{{item.function}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">👐 操作方法</text>
+            <text class="detail-text">{{item.method}}</text>
+          </view>
+          <view class="divider" wx:if="{{index < currentCategory.points.length - 1}}"></view>
+        </view>
+
+        <!-- 食疗建议部分 -->
+        <view class="dietary-section" wx:if="{{currentCategory.dietary && currentCategory.dietary.length > 0}}">
+          <view class="section-header">
+            <text class="section-title">🍵 食疗建议</text>
+          </view>
+          <view 
+            class="dietary-card" 
+            wx:for="{{currentCategory.dietary}}" 
+            wx:key="name"
+            style="{{index > 0 ? 'margin-top: 30rpx;' : ''}}"
+          >
+            <view class="dietary-name">方{{index === 0 ? '一' : index === 1 ? '二' : index === 2 ? '三' : index + 1}}：{{item.name}}</view>
+            <view class="dietary-item">
+              <text class="dietary-label">● 材料：</text>
+              <text class="dietary-text">{{item.ingredients}}</text>
+            </view>
+            <view class="dietary-item">
+              <text class="dietary-label">● 做法：</text>
+              <text class="dietary-text">{{item.practice}}</text>
+            </view>
+            <view class="dietary-item">
+              <text class="dietary-label">● 功效：</text>
+              <text class="dietary-text">{{item.function}}</text>
+            </view>
+            <view class="dietary-item">
+              <text class="dietary-label">● 注意：</text>
+              <text class="dietary-text">{{item.note}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <view class="modal-footer">
+        <button class="btn-primary" bindtap="closeModal">收起详情</button>
+      </view>
+    </view>
+  </view>
+</view>

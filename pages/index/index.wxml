@@ -1,0 +1,176 @@
+<!--pages/index/index.wxml-->
+<view class="container home-page">
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px"></view>
+  
+  <!-- 装饰性背景元素 -->
+  <view class="bg-circle bg-circle-1"></view>
+  <view class="bg-circle bg-circle-2"></view>
+
+  <view class="content">
+    <!-- 顶部插画区域 -->
+    <view class="illustration-container">
+      <view class="illustration-circle">
+        <!-- 使用 CSS 绘制一个简单的中医图标 -->
+        <view class="tcm-icon">
+          <view class="leaf leaf-1"></view>
+          <view class="leaf leaf-2"></view>
+          <view class="stem"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 主标题区域 -->
+    <view class="header">
+      <text class="title">中医智能健康评估</text>
+      <text class="subtitle">基于中医理论进行健康科普与体质分析</text>
+      <text class="tagline">· 温和 · 专业 · 克制 ·</text>
+    </view>
+
+    <!-- 每日金句展示 -->
+    <view class="gold-sentence-card" wx:if="{{goldSentence}}">
+      <view class="quote-icon">“</view>
+      <text class="sentence-text">{{goldSentence.text || goldSentence}}</text>
+      <text class="sentence-translation" wx:if="{{goldSentence.translation}}">{{goldSentence.translation}}</text>
+      <view class="sentence-footer">— 每日养生金句</view>
+    </view>
+
+    <!-- 每日状态打卡 -->
+    <view class="daily-check-card">
+      <view class="card-header">
+        <text class="card-title">📅 今日状态小记</text>
+      </view>
+      <view class="check-options" wx:if="{{!dailyAnalysis}}">
+        <view class="check-row">
+          <text class="label">是否疲劳：</text>
+          <view class="options">
+            <view class="option {{dailyStatus.fatigue ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="fatigue" data-value="{{true}}">是</view>
+            <view class="option {{dailyStatus.fatigue === false ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="fatigue" data-value="{{false}}">否</view>
+          </view>
+        </view>
+        <view class="check-row">
+          <text class="label">是否怕冷：</text>
+          <view class="options">
+            <view class="option {{dailyStatus.cold ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="cold" data-value="{{true}}">是</view>
+            <view class="option {{dailyStatus.cold === false ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="cold" data-value="{{false}}">否</view>
+          </view>
+        </view>
+        <view class="check-row">
+          <text class="label">睡眠情况：</text>
+          <view class="options">
+            <view class="option {{dailyStatus.sleep === 'good' ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="sleep" data-value="good">好</view>
+            <view class="option {{dailyStatus.sleep === 'poor' ? 'active' : ''}}" bindtap="toggleDailyStatus" data-key="sleep" data-value="poor">差</view>
+          </view>
+        </view>
+        <button class="submit-daily-btn" bindtap="submitDailyStatus" disabled="{{!canSubmitDaily}}">生成今日健康提醒</button>
+      </view>
+      
+      <!-- 分析结果展示 -->
+      <view class="daily-result" wx:else>
+        <view class="result-header">
+          <text class="result-tendency">{{dailyAnalysis.tendency}}</text>
+          <text class="result-summary">{{dailyAnalysis.summary}}</text>
+        </view>
+        <view class="result-advice">
+          <text class="advice-label">💡 健康提醒：</text>
+          <text>{{dailyAnalysis.advice}}</text>
+        </view>
+        <view class="re-check" bindtap="resetDailyStatus">重新记录</view>
+      </view>
+    </view>
+
+    <!-- 功能入口 -->
+    <view class="entry-grid">
+      <view class="entry-item" bindtap="startInquiry">
+        <view class="entry-icon inquiry-icon">
+          <text class="icon-text">问</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">智能问诊</text>
+          <text class="entry-desc">AI辨证，给出科普方案</text>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="startConstitution">
+        <view class="entry-icon constitution-icon">
+          <text class="icon-text">体</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">体质辨识</text>
+          <text class="entry-desc">分析当前体质倾向</text>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="startChat">
+        <view class="entry-icon chat-icon">
+          <text class="icon-text">聊</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">深度咨询</text>
+          <text class="entry-desc">AI引导，自由对话</text>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="startAcupuncture">
+        <view class="entry-icon acupuncture-icon">
+          <text class="icon-text">针</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">针灸疗法</text>
+          <text class="entry-desc">穴位百科，经络调理</text>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="startSymptomCheck">
+        <view class="entry-icon symptom-icon">
+          <text class="icon-text">症</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">症状自查</text>
+          <text class="entry-desc">对照差异，理解不适</text>
+        </view>
+      </view>
+      <view class="entry-item" bindtap="startKnowledge">
+        <view class="entry-icon knowledge-icon">
+          <text class="icon-text">知</text>
+        </view>
+        <view class="entry-info">
+          <text class="entry-title">中医常识</text>
+          <text class="entry-desc">探索智慧，守护健康</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-area">
+      <button class="btn-primary start-btn" bindtap="startInquiry">立即开始评估</button>
+      <text class="disclaimer">评估结果仅供参考，不作为医疗诊断依据</text>
+    </view>
+  </view>
+
+  <!-- 节气建议弹窗 -->
+  <view class="solar-modal" wx:if="{{showSolarModal}}">
+    <view class="solar-mask" bindtap="closeSolarModal"></view>
+    <view class="solar-content">
+      <view class="solar-header">
+        <text class="solar-title">最近节气 · {{solarTerm.name}}</text>
+        <view class="close-btn" bindtap="closeSolarModal">×</view>
+      </view>
+      <view class="solar-body">
+        <view class="advice-section">
+          <view class="advice-title">
+            <text class="advice-icon">🥣</text>
+            <text>饮食建议</text>
+          </view>
+          <text class="advice-text">{{solarTerm.diet}}</text>
+        </view>
+        <view class="advice-section">
+          <view class="advice-title">
+            <text class="advice-icon">🏡</text>
+            <text>起居建议</text>
+          </view>
+          <text class="advice-text">{{solarTerm.living}}</text>
+        </view>
+      </view>
+      <view class="solar-footer">
+        <button class="btn-confirm" bindtap="closeSolarModal">我知道了</button>
+      </view>
+    </view>
+  </view>
+</view>
